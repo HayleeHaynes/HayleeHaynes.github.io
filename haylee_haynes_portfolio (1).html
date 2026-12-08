@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haylee Haynes | Climate Science, Environmental Geology &amp; Statistics</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cream: '#F7F5EE',
+                        creamCard: '#EFECE2',
+                        creamHover: '#E6E1D3',
+                        forest: '#2E4A36',
+                        forestDark: '#1F3425',
+                        olive: '#6B7F59',
+                        sage: '#8A9A78',
+                        charcoal: '#1E221F',
+                        stoneBorder: '#D8D2C2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5EE;
+            color: #18201B;
+            background-image: 
+                radial-gradient(circle at 85% 10%, rgba(107, 127, 89, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(46, 74, 54, 0.06) 0%, transparent 50%),
+                linear-gradient(to right, rgba(46, 74, 54, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(46, 74, 54, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-animate {
+            animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media print {
+            body { background: #FFFFFF !important; color: #18201B !important; }
+            header, footer, .no-print { display: none !important; }
+            #view-about { display: block !important; padding: 0 !important; }
+            .view-section:not(#view-about) { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-forest/15 selection:text-forest">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[100] hidden transform transition-all duration-300 translate-y-2 opacity-0">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-forest text-cream shadow-xl border border-olive/40 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span id="toast-message">Action completed.</span>
+        </div>
+    </div>
+
+    <!-- STICKY TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 w-full bg-cream/92 backdrop-blur-md border-b border-stoneBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                
+                <!-- Brand Emblem -->
+                <button onclick="navigateTo('home')" class="group flex items-center gap-3 text-left focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-forest text-cream flex items-center justify-center shadow-sm group-hover:bg-forestDark transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 17l6-6 4 4 8-8" />
+                            <path d="M3 21h18" />
+                            <circle cx="18" cy="6" r="2" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-mono text-sm sm:text-base font-bold tracking-tight text-charcoal group-hover:text-forest transition-colors">
+                            Haylee Haynes
+                        </div>
+                        <div class="font-mono text-[10px] uppercase tracking-wider text-olive hidden sm:block">
+                            Climate Science · Env. Geology · Statistics
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation: 3 Tabs (Home, Projects, About / CV) -->
+                <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-2">
+                    <button 
+                        id="nav-home"
+                        onclick="navigateTo('home')" 
+                        class="nav-pill font-mono text-xs font-medium px-4 py-2 rounded-lg transition-all bg-forest text-cream shadow-sm">
+                        Home
+                    </button>
+
+                    <!-- Projects Dropdown -->
+                    <div id="projects-dropdown-group" class="relative">
+                        <button 
+                            id="nav-projects"
+                            type="button"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            onclick="toggleProjectsDropdown(event)"
+                            class="nav-pill inline-flex items-center gap-1.5 font-mono text-xs font-medium px-4 py-2 rounded-lg text-charcoal hover:bg-creamCard transition-all">
+                            <span>Projects</span>
+                            <svg id="projects-chevron" class="w-3.5 h-3.5 text-olive transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <div id="projects-dropdown-panel" class="invisible opacity-0 translate-y-1 pointer-events-none transition-all duration-200 absolute right-0 mt-2 w-80 rounded-2xl bg-cream border border-stoneBorder shadow-xl shadow-charcoal/10 overflow-hidden z-50">
+                            <div class="px-4 py-2.5 bg-creamCard border-b border-stoneBorder flex items-center justify-between">
+                                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-forest">Research Clusters</span>
+                                <span class="font-mono text-[10px] text-olive">Select a cluster</span>
+                            </div>
+                            <div class="p-2 space-y-1.5" id="desktop-cluster-dropdown-list"></div>
+                        </div>
+                    </div>
+
+                    <button 
+                        id="nav-about"
+                        onclick="navigateTo('about')" 
+                        class="nav-pill font-mono text-xs font-medium px-4 py-2 rounded-lg text-charcoal hover:bg-creamCard transition-all">
+                        About / CV
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex md:hidden">
+                    <button 
+                        id="mobile-menu-btn"
+                        type="button"
+                        aria-controls="mobile-drawer"
+                        aria-expanded="false"
+                        onclick="toggleMobileDrawer()"
+                        class="inline-flex items-center justify-center p-2.5 rounded-xl text-charcoal bg-creamCard border border-stoneBorder hover:bg-creamHover focus:outline-none">
+                        <span class="sr-only">Open navigation menu</span>
+                        <svg id="mobile-icon-open" class="block h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="mobile-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden md:hidden border-t border-stoneBorder bg-cream/98 backdrop-blur-lg max-h-[82vh] overflow-y-auto">
+            <div class="px-4 py-4 space-y-2">
+                <button onclick="navigateTo('home')" id="mob-nav-home" class="w-full text-left font-mono text-sm font-medium px-4 py-3 rounded-xl bg-forest text-cream">
+                    Home
+                </button>
+
+                <div class="rounded-xl border border-stoneBorder bg-creamCard/70 overflow-hidden">
+                    <button onclick="toggleMobileProjectsAccordion()" class="w-full flex items-center justify-between font-mono text-sm font-medium px-4 py-3 text-charcoal">
+                        <span>Projects</span>
+                        <svg id="mob-projects-chev" class="w-4 h-4 text-olive transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="mob-projects-list" class="hidden border-t border-stoneBorder bg-cream px-2.5 py-2 space-y-1.5"></div>
+                </div>
+
+                <button onclick="navigateTo('about')" id="mob-nav-about" class="w-full text-left font-mono text-sm font-medium px-4 py-3 rounded-xl text-charcoal hover:bg-creamCard">
+                    About / CV
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+
+        <!-- 1. LANDING ("HOME") PAGE -->
+        <section id="view-home" class="view-section view-animate space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Recruiter-Optimized Full-Width Centered Bio & Research Tiles -->
+                <div class="lg:col-span-12 space-y-6 text-center max-w-3xl mx-auto lg:pt-4">
+                    <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-creamCard border border-stoneBorder font-mono text-[11px] font-semibold tracking-wider text-forest">
+                        CLIMATE SCIENCE • ENVIRONMENTAL GEOLOGY • STATISTICS
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-charcoal">
+                            Haylee Haynes
+                        </h1>
+                        <p class="font-mono text-xl sm:text-2xl lg:text-[26px] font-semibold text-charcoal leading-snug">
+                            Decoding Earth systems through geology, climate and <span class="text-forest font-bold">statistics</span>.
+                        </p>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-2xl mx-auto">
+                        Environmental Geology student at Brigham Young University with a minor in Statistics, interested in the climate and learning data analysis. Currently receiving a bachelor’s degree in Environmental Geology with a minor in Statistics and planning on pursuing a Master’s in Atmospheric Science.
+                    </p>
+                  
+                    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                        <a 
+                            href="https://www.linkedin.com/in/haylee-haynes-a31053436" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-cream hover:bg-forestDark font-mono text-xs font-medium transition-all shadow-sm">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+
+                        <a 
+                            href="https://github.com" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-creamCard text-charcoal border border-stoneBorder hover:border-forest hover:text-forest font-mono text-xs font-medium transition-all">
+                            <svg class="w-4 h-4 fill-current text-forest" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+
+                        <button 
+                            onclick="copyEmailAddress()"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-creamCard text-charcoal border border-stoneBorder hover:border-forest hover:text-forest font-mono text-xs font-medium transition-all">
+                            <svg class="w-4 h-4 text-forest" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+
+                    <!-- Research Cluster Bubbles Beneath Bio -->
+                    <div class="pt-6 max-w-xl mx-auto space-y-2">
+                        <div class="font-mono text-[10px] uppercase tracking-wider text-olive text-center">Research Clusters</div>
+                        <div id="home-picture-tiles" class="grid grid-cols-3 gap-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PROJECT CLUSTER NOTEBOOKS -->
+        <section id="view-projects" class="view-section hidden space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-stoneBorder pb-5">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 font-mono text-xs text-olive">
+                        <button onclick="navigateTo('home')" class="hover:text-forest underline">Home</button>
+                        <span>/</span>
+                        <span>Projects</span>
+                        <span>/</span>
+                        <span id="blog-breadcrumb" class="uppercase font-semibold text-forest">Data Analysis</span>
+                    </div>
+                    <h1 id="blog-category-title" class="font-mono text-2xl sm:text-3xl font-bold text-charcoal">
+                        Data Analysis &amp; Statistical Modeling
+                    </h1>
+                    <p id="blog-category-subtitle" class="text-sm text-charcoal/80 max-w-2xl"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openCategoryBlog('data-analysis')" id="filter-btn-data-analysis" class="cat-filter-btn font-mono text-xs px-3 py-2 rounded-lg border transition-colors">Data Analysis</button>
+                    <button onclick="openCategoryBlog('geography')" id="filter-btn-geography" class="cat-filter-btn font-mono text-xs px-3 py-2 rounded-lg border transition-colors">Geography</button>
+                    <button onclick="openCategoryBlog('geology')" id="filter-btn-geology" class="cat-filter-btn font-mono text-xs px-3 py-2 rounded-lg border transition-colors">Geology</button>
+                </div>
+            </div>
+
+            <div id="project-articles-container" class="space-y-6"></div>
+        </section>
+
+        <!-- 2B. INDIVIDUAL PROJECT DETAIL VIEW -->
+        <section id="view-project-detail" class="view-section hidden space-y-8">
+            <div id="project-detail-container"></div>
+        </section>
+
+        <!-- 3. ABOUT / CV PAGE -->
+        <section id="view-about" class="view-section hidden space-y-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-stoneBorder pb-6">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <div class="font-mono text-xs uppercase tracking-wider text-olive">// CURRICULUM VITAE</div>
+                    </div>
+                    <h1 class="font-mono text-3xl sm:text-4xl font-bold text-charcoal">Haylee Haynes</h1>
+                    <p class="text-sm sm:text-base text-charcoal/80">
+                        Environmental Geology &amp; Statistics · Brigham Young University
+                    </p>
+                </div>
+
+                <div class="no-print flex flex-wrap items-center gap-2.5">
+                    <a 
+                        href="https://www.linkedin.com/in/haylee-haynes-a31053436" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-creamCard hover:bg-creamHover text-charcoal border border-stoneBorder font-mono text-xs font-semibold transition-all">
+                        <svg class="w-4 h-4 fill-current text-forest" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        <span>LinkedIn Profile</span>
+                    </a>
+
+                    <button 
+                        onclick="downloadResumePDF()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forestDark text-cream font-mono text-xs font-semibold shadow-sm transition-all">
+                        <span>Download Resume (PDF)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left 7 Cols: CV History -->
+                <div id="cv-editable-container" class="lg:col-span-7 space-y-8"></div>
+
+                <!-- Right 5 Cols: Skill Matrix (Static & Professional) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="p-6 rounded-2xl bg-creamCard border border-stoneBorder space-y-6">
+                        <div>
+                            <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-forest">04 // Skill Matrix</h2>
+                            <p class="text-xs text-charcoal/70 mt-1">Core technical and scientific competencies</p>
+                        </div>
+
+                        <div id="skills-matrix-container" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-forest text-cream border-t border-forestDark mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <div class="font-mono text-base font-bold tracking-tight text-cream">Haylee Haynes</div>
+                    <p class="font-mono text-xs text-cream/80 max-w-md">Environmental Geology &amp; Statistics · Brigham Young University</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.linkedin.com/in/haylee-haynes-a31053436" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forestDark/80 hover:bg-cream hover:text-forest border border-sage/30 font-mono text-xs font-medium transition-colors">
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forestDark/80 hover:bg-cream hover:text-forest border border-sage/30 font-mono text-xs font-medium transition-colors">
+                        <span>GitHub</span>
+                    </a>
+                    <button onclick="copyEmailAddress()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forestDark/80 hover:bg-cream hover:text-forest border border-sage/30 font-mono text-xs font-medium transition-colors">
+                        <span>Email</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-sage/25 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-cream/70">
+                <span>© 2026 Haylee Haynes. Climate Science &amp; Environmental Geology Portfolio.</span>
+                <span>Recruiter Edition · Cream &amp; Forest Palette</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PORTFOLIO DATA & STATE ENGINE -->
+    <script id="portfolio-seed-script">
+        const STORAGE_KEY = 'haylee_haynes_portfolio_v8';
+
+        const DEFAULT_PORTFOLIO_STATE = {
+            cv: {
+                profile: 'Environmental Geology student at Brigham Young University with a minor in Statistics, interested in the climate and learning data analysis. Currently receiving a bachelor’s degree in Environmental Geology with a minor in Statistics and planning on pursuing a Master’s in Atmospheric Science.',
+                education: [
+                    {
+                        degree: 'B.S. in Environmental Geology · Minor in Statistics',
+                        dates: 'In Progress',
+                        institution: 'Brigham Young University (Provo, UT)',
+                        details: 'Coursework and research in carbonate sedimentology, paleoclimate proxies, hydrogeology, GIS spatial modeling, and statistical data analysis in R.'
+                    },
+                    {
+                        degree: 'M.S. in Atmospheric Science (Planned Graduate Track)',
+                        dates: 'Future Goal',
+                        institution: 'Graduate Studies in Atmospheric & Climate Dynamics',
+                        details: 'Applying statistical modeling and Earth system records to study atmospheric circulation, climate variability, and environmental impacts.'
+                    }
+                ],
+                experience: [
+                    {
+                        role: 'Undergraduate Researcher · Environmental Geology & Climate Systems',
+                        dates: 'Brigham Young University',
+                        bullets: [
+                            'Investigating carbonate ooid cortex growth and geochemical signatures as paleoclimate proxies.',
+                            'Analyzing spatial climate-change impacts on U.S. agriculture and Cook Inlet tidal energy potential.'
+                        ]
+                    }
+                ]
+            },
+            skills: [
+                {
+                    title: 'Data Analysis & Statistics',
+                    color: 'bg-sage',
+                    items: ['R & Tidyverse', 'Statistical Regression', 'ggplot2 Visualization', 'Hypothesis Testing', 'Time-Series Analysis']
+                },
+                {
+                    title: 'Environmental Geology',
+                    color: 'bg-olive',
+                    items: ['Carbonate Sedimentology (Ooids)', 'Stratigraphic Logging', 'Hydrogeochemistry', 'Geologic Field Mapping', 'Soil & Water Sampling']
+                },
+                {
+                    title: 'Climate & Atmospheric Science',
+                    color: 'bg-forest',
+                    items: ['Paleoclimate Proxies', 'Climate Anomaly Analysis', 'Agro-Climate Impacts', 'Coastal & Tidal Systems']
+                },
+                {
+                    title: 'GIS & Spatial Mapping',
+                    color: 'bg-charcoal',
+                    items: ['QGIS & ArcGIS Pro', 'Bathymetric & DEM Modeling', 'Spatial Data Analysis', 'Remote Sensing']
+                }
+            ],
+            clusters: {
+                'data-analysis': {
+                    label: 'Data Analysis',
+                    title: 'Data Analysis & Statistical Modeling',
+                    subtitle: 'Statistical modeling using R code, climate anomaly regression, and reproducible workflows.',
+                    thumb: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=320&q=80',
+                    items: [
+                        {
+                            id: 'da-hiking-trails',
+                            shortTitle: 'Beyond the Scenic Overlook',
+                            fullTitle: 'Beyond the Scenic Overlook: What Trail Ratings Reveal About the Ultimate National Park Hike',
+                            image: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1200&q=80',
+                            tags: ['R Statistics', 'ANCOVA', 'Data Storytelling', 'National Parks'],
+                            notes: 'Using multiple linear regression (ANCOVA) and estimated marginal means to uncover how scenic views, waterfalls, route layouts, and elevation drive hiker satisfaction across U.S. National Parks.',
+                            files: [
+                                { name: 'Beyond_the_Scenic_Overlook.html', dataUrl: 'Beyond_the_Scenic_Overlook.html' }
+                            ]
+                        }
+                    ]
+                },
+                'geography': {
+                    label: 'Geography',
+                    title: 'Geography',
+                    subtitle: 'Spatial climate impact assessments and coastal renewable energy analysis.',
+                    thumb: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=320&q=80',
+                    items: [
+                        {
+                            id: 'geo-cook-inlet',
+                            shortTitle: 'Tidal Energy in Cook Inlet',
+                            fullTitle: 'Tidal Energy in Cook Inlet, Alaska',
+                            image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+                            tags: ['Geography', 'Cook Inlet', 'Tidal Energy', 'Physics'],
+                            notes: 'Evaluating tidal current velocities, bathymetric constraints, physics principles, and renewable marine energy potential in Cook Inlet, Alaska.',
+                            files: []
+                        }
+                    ]
+                },
+                'geology': {
+                    label: 'Geology',
+                    title: 'Geology',
+                    subtitle: 'Sedimentology, carbonate records, and paleoclimate reconstruction.',
+                    thumb: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=320&q=80',
+                    items: [
+                        {
+                            id: 'geol-ooids',
+                            shortTitle: 'The Paleoclimate Proxy: Ooids',
+                            fullTitle: 'The Paleoclimate Proxy: Ooids (Python)',
+                            image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80',
+                            tags: ['Geology', 'Paleoclimate', 'Python'],
+                            notes: 'Investigating concentric carbonate ooid cortices and petrographic textures as archives of ancient marine chemistry and climate conditions using Python analysis and GIS StoryMaps.',
+                            files: []
+                        }
+                    ]
+                }
+            }
+        };
+
+        let PORTFOLIO_STATE = loadPortfolioState();
+        let currentClusterKey = 'data-analysis';
+        let activeDetailProject = { catKey: 'data-analysis', itemId: 'da-hiking-trails' };
+        let projectsDropdownOpen = false;
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function loadPortfolioState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.clusters && parsed.cv) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not read localStorage state, using default.', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_STATE));
+        }
+
+        function navigateTo(viewName) {
+            closeProjectsDropdown();
+            closeMobileDrawer();
+
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('view-animate');
+            });
+
+            const targetSection = document.getElementById(`view-${viewName}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                void targetSection.offsetWidth;
+                targetSection.classList.add('view-animate');
+            }
+
+            const navHome = document.getElementById('nav-home');
+            const navProjects = document.getElementById('nav-projects');
+            const navAbout = document.getElementById('nav-about');
+
+            [navHome, navProjects, navAbout].forEach(btn => {
+                if (!btn) return;
+                btn.classList.remove('bg-forest', 'text-cream', 'shadow-sm');
+                btn.classList.add('text-charcoal', 'hover:bg-creamCard');
+            });
+
+            const activeDesktopKey = (viewName === 'project-detail') ? 'projects' : viewName;
+            const activeDesktopBtn = document.getElementById(`nav-${activeDesktopKey}`);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-forest', 'text-cream', 'shadow-sm');
+                activeDesktopBtn.classList.remove('text-charcoal', 'hover:bg-creamCard');
+            }
+
+            const mobHome = document.getElementById('mob-nav-home');
+            const mobAbout = document.getElementById('mob-nav-about');
+            [mobHome, mobAbout].forEach(btn => {
+                if (!btn) return;
+                btn.classList.remove('bg-forest', 'text-cream');
+                btn.classList.add('text-charcoal', 'hover:bg-creamCard');
+            });
+
+            if (viewName === 'home' && mobHome) {
+                mobHome.classList.add('bg-forest', 'text-cream');
+            } else if (viewName === 'about' && mobAbout) {
+                mobAbout.classList.add('bg-forest', 'text-cream');
+                renderCVSection();
+                renderSkillsMatrix();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openCategoryBlog(catKey) {
+            if (!PORTFOLIO_STATE.clusters[catKey]) return;
+            renderProjectBlog(catKey);
+            navigateTo('projects');
+        }
+
+        function triggerProjectAction(catKey, itemId) {
+            const cluster = PORTFOLIO_STATE.clusters[catKey];
+            if (!cluster) return;
+            const item = cluster.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            if (item.files && item.files.length > 0) {
+                const primaryFile = item.files[0];
+                if (primaryFile.dataUrl) {
+                    if (primaryFile.dataUrl.startsWith('data:')) {
+                        if (primaryFile.name.endsWith('.html') || primaryFile.name.endsWith('.htm') || primaryFile.name.endsWith('.pdf')) {
+                            const w = window.open();
+                            if (primaryFile.name.endsWith('.pdf')) {
+                                w.document.write(`<iframe src="${primaryFile.dataUrl}" style="width:100%; height:100vh; border:none;"></iframe>`);
+                            } else {
+                                w.document.write(atob(primaryFile.dataUrl.split(',')[1] || ''));
+                            }
+                            w.document.close();
+                            return;
+                        }
+                    } else {
+                        window.open(primaryFile.dataUrl, '_blank', 'noopener,noreferrer');
+                        return;
+                    }
+                }
+            }
+
+            openProjectDetail(catKey, itemId);
+        }
+
+        function openProjectDetail(catKey, itemId) {
+            const cluster = PORTFOLIO_STATE.clusters[catKey];
+            if (!cluster) return;
+            const item = cluster.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            currentClusterKey = catKey;
+            activeDetailProject = { catKey, itemId };
+            renderProjectDetailView(catKey, item);
+            navigateTo('project-detail');
+        }
+
+        function renderClusterNavigationAndTiles() {
+            const clusterEntries = Object.entries(PORTFOLIO_STATE.clusters || {});
+
+            const desktopList = document.getElementById('desktop-cluster-dropdown-list');
+            if (desktopList) {
+                desktopList.innerHTML = clusterEntries.map(([key, cluster]) => {
+                    const thumbImg = (cluster.items[0] && cluster.items[0].image) ? cluster.items[0].image : cluster.thumb;
+                    const subProjectsHTML = cluster.items.map(proj => `
+                        <button 
+                            type="button"
+                            onclick="event.stopPropagation(); openProjectDetail('${key}', '${proj.id}')" 
+                            class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-forest hover:text-cream text-charcoal/85 font-mono text-[11px] transition-colors flex items-center gap-2 group/proj">
+                            <span class="w-1.5 h-1.5 rounded-full bg-olive group-hover/proj:bg-cream flex-shrink-0"></span>
+                            <span class="truncate">${escapeHTML(proj.shortTitle)}</span>
+                        </button>
+                    `).join('');
+
+                    return `
+                        <div class="rounded-xl border border-transparent hover:border-stoneBorder hover:bg-creamCard/70 transition-all p-1.5 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <button 
+                                    type="button"
+                                    onclick="openCategoryBlog('${key}')" 
+                                    class="flex-1 text-left p-1.5 rounded-lg hover:bg-creamCard transition-colors flex items-center gap-2.5 group min-w-0">
+                                    <img src="${thumbImg}" alt="${escapeHTML(cluster.label)}" class="w-10 h-8 rounded-lg object-cover border border-stoneBorder flex-shrink-0 bg-creamCard" />
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-mono text-xs font-bold text-charcoal group-hover:text-forest truncate">${escapeHTML(cluster.label)}</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-forest/10 font-mono text-[10px] text-forest flex-shrink-0">${cluster.items.length}</span>
+                                        </div>
+                                        <div class="font-mono text-[10px] text-olive">View all →</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="toggleDesktopSubCluster(event, '${key}')" class="p-2 rounded-lg text-olive hover:text-forest">
+                                    <svg id="desk-sub-chev-${key}" class="w-3.5 h-3.5 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="desk-sub-list-${key}" class="pl-3 pr-1 pb-1 space-y-0.5 border-l-2 border-olive/30 ml-4">
+                                ${subProjectsHTML}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const mobileList = document.getElementById('mob-projects-list');
+            if (mobileList) {
+                mobileList.innerHTML = clusterEntries.map(([key, cluster]) => {
+                    const thumbImg = (cluster.items[0] && cluster.items[0].image) ? cluster.items[0].image : cluster.thumb;
+                    const subProjectsHTML = cluster.items.map(proj => `
+                        <button type="button" onclick="openProjectDetail('${key}', '${proj.id}')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-forest hover:text-cream text-charcoal/85 font-mono text-[11px] transition-colors flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-olive flex-shrink-0"></span>
+                            <span class="truncate">${escapeHTML(proj.shortTitle)}</span>
+                        </button>
+                    `).join('');
+
+                    return `
+                        <div class="rounded-xl border border-stoneBorder/80 bg-creamCard/50 p-2 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <button type="button" onclick="openCategoryBlog('${key}')" class="flex-1 text-left flex items-center gap-2.5 min-w-0">
+                                    <img src="${thumbImg}" alt="${escapeHTML(cluster.label)}" class="w-9 h-7 rounded-md object-cover border border-stoneBorder flex-shrink-0" />
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-mono text-xs font-bold text-charcoal truncate">${escapeHTML(cluster.label)}</div>
+                                        <div class="font-mono text-[10px] text-olive">${cluster.items.length} projects</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="toggleMobileSubCluster('${key}')" class="p-2 rounded-lg text-olive">
+                                    <svg id="mob-sub-chev-${key}" class="w-3.5 h-3.5 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="mob-sub-list-${key}" class="pl-2 space-y-1 border-l-2 border-olive/30 ml-3">
+                                ${subProjectsHTML}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const homeTiles = document.getElementById('home-picture-tiles');
+            if (homeTiles) {
+                homeTiles.innerHTML = clusterEntries.map(([key, cluster]) => {
+                    const thumbImg = (cluster.items[0] && cluster.items[0].image) ? cluster.items[0].image : cluster.thumb;
+                    return `
+                        <button type="button" onclick="openCategoryBlog('${key}')" class="group text-center rounded-2xl bg-creamCard border border-stoneBorder hover:border-forest p-2 transition-all shadow-sm hover:shadow cursor-pointer">
+                            <div class="aspect-[16/10] w-full rounded-xl overflow-hidden bg-cream border border-stoneBorder/70">
+                                <img src="${thumbImg}" alt="${escapeHTML(cluster.label)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="pt-1.5 font-mono text-[11px] font-semibold text-charcoal group-hover:text-forest truncate">
+                                ${escapeHTML(cluster.label)}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function toggleDesktopSubCluster(event, key) {
+            event.stopPropagation();
+            const list = document.getElementById(`desk-sub-list-${key}`);
+            const chev = document.getElementById(`desk-sub-chev-${key}`);
+            if (!list) return;
+            list.classList.toggle('hidden');
+            if (chev) chev.classList.toggle('rotate-180');
+        }
+
+        function toggleMobileSubCluster(key) {
+            const list = document.getElementById(`mob-sub-list-${key}`);
+            const chev = document.getElementById(`mob-sub-chev-${key}`);
+            if (!list) return;
+            list.classList.toggle('hidden');
+            if (chev) chev.classList.toggle('rotate-180');
+        }
+
+        function renderProjectBlog(catKey) {
+            currentClusterKey = catKey;
+            const catData = PORTFOLIO_STATE.clusters[catKey];
+            if (!catData) return;
+
+            document.getElementById('blog-breadcrumb').textContent = catData.label;
+            document.getElementById('blog-category-title').textContent = catData.title;
+            const subtitleEl = document.getElementById('blog-category-subtitle');
+            subtitleEl.textContent = catData.subtitle || '';
+
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-cream', 'border-forest');
+                btn.classList.add('bg-creamCard', 'text-charcoal', 'border-stoneBorder', 'hover:border-forest');
+            });
+            const activePill = document.getElementById(`filter-btn-${catKey}`);
+            if (activePill) {
+                activePill.classList.add('bg-forest', 'text-cream', 'border-forest');
+                activePill.classList.remove('bg-creamCard', 'text-charcoal', 'border-stoneBorder');
+            }
+
+            const container = document.getElementById('project-articles-container');
+            container.innerHTML = catData.items.map((item) => {
+                const attachedFiles = item.files || [];
+                return `
+                <article class="rounded-3xl bg-creamCard border border-stoneBorder overflow-hidden shadow-sm hover:border-forest/40 transition-all p-6 sm:p-8 space-y-6">
+                    <div class="space-y-3">
+                        <h2 class="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-forest text-center hover:opacity-80 transition-opacity">
+                            <a href="javascript:void(0)" onclick="triggerProjectAction('${catKey}', '${item.id}')">${escapeHTML(item.fullTitle)}</a>
+                        </h2>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                            ${(item.tags || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-cream border border-stoneBorder font-mono text-[11px] text-forest">${escapeHTML(t)}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto space-y-4">
+                        <div onclick="triggerProjectAction('${catKey}', '${item.id}')" class="cursor-pointer relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-cream border border-stoneBorder shadow-md group">
+                            <img src="${item.image}" alt="${escapeHTML(item.fullTitle)}" class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300" />
+                            <div class="absolute inset-0 bg-forest/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-xl bg-cream/95 text-forest font-mono text-xs font-bold shadow-lg">Open Rendered HTML / Slides ↗</span>
+                            </div>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-charcoal/85 text-center max-w-2xl mx-auto leading-relaxed">
+                            ${escapeHTML(item.notes || 'Explore the interactive Quarto HTML report, dataset analysis, and supplementary files below.')}
+                        </p>
+
+                        <div class="text-center pt-1">
+                            <button type="button" onclick="triggerProjectAction('${catKey}', '${item.id}')" class="inline-flex items-center gap-2 font-mono text-sm font-bold text-forest hover:underline">
+                                <span>Read More &amp; Open HTML Blog</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto pt-6 border-t border-stoneBorder/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="font-mono text-xs font-bold text-forest uppercase tracking-wider">Research Files &amp; Reports (${attachedFiles.length})</div>
+                        </div>
+                        ${attachedFiles.length > 0 ? `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${attachedFiles.map((f, idx) => {
+                                    const isDataUrl = f.dataUrl && f.dataUrl.startsWith('data:');
+                                    return `
+                                    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-cream border border-stoneBorder font-mono text-xs">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="text-forest font-bold">${idx === 0 ? '⭐ Primary:' : '📄'}</span>
+                                            <span class="truncate text-charcoal font-medium">${escapeHTML(f.name)}</span>
+                                        </div>
+                                        <a href="${escapeHTML(f.dataUrl)}" ${isDataUrl ? `download="${escapeHTML(f.name)}"` : 'target="_blank" rel="noopener noreferrer"'} class="text-forest hover:underline font-semibold flex-shrink-0">${isDataUrl ? 'Download' : 'Open ↗'}</a>
+                                    </div>
+                                `}).join('')}
+                            </div>
+                        ` : `
+                            <div class="p-4 rounded-xl bg-cream/60 border border-dashed border-stoneBorder text-center font-mono text-xs text-charcoal/60">
+                                No attached files.
+                            </div>
+                        `}
+                    </div>
+                </article>
+            `}).join('');
+        }
+
+        function renderProjectDetailView(catKey, item) {
+            const catData = PORTFOLIO_STATE.clusters[catKey];
+            const container = document.getElementById('project-detail-container');
+            if (!container || !catData || !item) return;
+
+            const attachedFiles = item.files || [];
+
+            container.innerHTML = `
+                <div class="space-y-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stoneBorder pb-5">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-olive">
+                                <button type="button" onclick="navigateTo('home')" class="hover:text-forest underline">Home</button>
+                                <span>/</span>
+                                <button type="button" onclick="openCategoryBlog('${catKey}')" class="hover:text-forest underline">${escapeHTML(catData.label)}</button>
+                                <span>/</span>
+                                <span class="text-forest font-semibold truncate">${escapeHTML(item.shortTitle)}</span>
+                            </div>
+                            <h1 class="font-mono text-2xl sm:text-3xl font-bold text-charcoal">${escapeHTML(item.fullTitle)}</h1>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                ${(item.tags || []).map(t => `<span class="px-2.5 py-0.5 rounded-md bg-creamCard border border-stoneBorder font-mono text-[11px] text-forest">${escapeHTML(t)}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <div class="no-print flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                            <button type="button" onclick="openCategoryBlog('${catKey}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-creamCard hover:bg-creamHover text-charcoal border border-stoneBorder font-mono text-xs font-medium">
+                                <span>← Back to ${escapeHTML(catData.label)}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-6 space-y-2.5">
+                            <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-creamCard border border-stoneBorder shadow-sm">
+                                <img src="${item.image}" alt="${escapeHTML(item.fullTitle)}" class="w-full h-full object-cover" />
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 p-6 rounded-2xl bg-creamCard border border-stoneBorder space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stoneBorder pb-3">
+                                <div>
+                                    <div class="font-mono text-xs font-bold uppercase tracking-wider text-forest">Research Files &amp; Reports</div>
+                                </div>
+                            </div>
+
+                            ${attachedFiles.length > 0 ? `
+                                <ul class="space-y-2">
+                                    ${attachedFiles.map((f, idx) => {
+                                        const isDataUrl = f.dataUrl && f.dataUrl.startsWith('data:');
+                                        return `
+                                        <li class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-cream border border-stoneBorder font-mono text-xs">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-forest font-bold">${idx === 0 ? '⭐ Primary:' : '📄'}</span>
+                                                <span class="truncate text-charcoal font-medium">${escapeHTML(f.name)}</span>
+                                            </div>
+                                            <div class="flex items-center gap-3 flex-shrink-0">
+                                                <a href="${escapeHTML(f.dataUrl)}" ${isDataUrl ? `download="${escapeHTML(f.name)}"` : 'target="_blank" rel="noopener noreferrer"'} class="text-forest hover:underline font-semibold">${isDataUrl ? 'Download' : 'Open ↗'}</a>
+                                            </div>
+                                        </li>
+                                    `}).join('')}
+                                </ul>
+                            ` : `
+                                <div class="p-6 rounded-xl bg-cream/70 border border-dashed border-olive/50 text-center space-y-1">
+                                    <div class="font-mono text-xs font-semibold text-charcoal">No attached files</div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 rounded-2xl bg-creamCard border border-stoneBorder space-y-4">
+                        <div class="flex items-center justify-between border-b border-stoneBorder pb-3">
+                            <h2 class="font-mono text-sm font-bold uppercase tracking-wider text-forest">Project Notes &amp; Summary</h2>
+                        </div>
+                        <p class="text-sm leading-relaxed text-charcoal/85">${escapeHTML(item.notes || '')}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCVSection() {
+            const container = document.getElementById('cv-editable-container');
+            if (!container) return;
+            const cv = PORTFOLIO_STATE.cv;
+
+            container.innerHTML = `
+                <div class="p-6 rounded-2xl bg-creamCard border border-stoneBorder space-y-3">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-forest">01 // Academic &amp; Research Profile</h2>
+                    <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">${escapeHTML(cv.profile)}</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-creamCard border border-stoneBorder space-y-5">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-forest">02 // Education</h2>
+                    <div class="space-y-5">
+                        ${cv.education.map(edu => `
+                            <div class="border-l-2 border-forest pl-4 space-y-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 class="font-mono text-sm sm:text-base font-bold text-charcoal">${escapeHTML(edu.degree)}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-md bg-cream border border-stoneBorder font-mono text-[11px] text-forest font-medium">${escapeHTML(edu.dates)}</span>
+                                </div>
+                                <div class="font-mono text-xs font-semibold text-olive">${escapeHTML(edu.institution)}</div>
+                                <p class="text-sm text-charcoal/80 leading-relaxed pt-1">${escapeHTML(edu.details)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-creamCard border border-stoneBorder space-y-5">
+                    <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-forest">03 // Research &amp; Field Experience</h2>
+                    <div class="space-y-5">
+                        ${cv.experience.map(exp => `
+                            <div class="border-l-2 border-olive pl-4 space-y-2">
+                                <h3 class="font-mono text-sm sm:text-base font-bold text-charcoal">${escapeHTML(exp.role)}</h3>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-charcoal/85">
+                                    ${(exp.bullets || []).map(b => `<li>${escapeHTML(b)}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSkillsMatrix() {
+            const container = document.getElementById('skills-matrix-container');
+            if (!container) return;
+
+            container.innerHTML = PORTFOLIO_STATE.skills.map((cat) => `
+                <div class="space-y-2 pt-2 border-t border-stoneBorder">
+                    <div class="font-mono text-xs font-bold text-charcoal">
+                        ${escapeHTML(cat.title)}
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 font-mono text-xs items-center">
+                        ${(cat.items || []).map((skill) => `
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-cream border border-stoneBorder text-charcoal">
+                                ${escapeHTML(skill)}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const projectsGroup = document.getElementById('projects-dropdown-group');
+        let dropdownCloseTimer = null;
+
+        if (projectsGroup) {
+            projectsGroup.addEventListener('mouseenter', () => {
+                clearTimeout(dropdownCloseTimer);
+                openProjectsDropdown();
+            });
+            projectsGroup.addEventListener('mouseleave', () => {
+                dropdownCloseTimer = setTimeout(() => {
+                    if (!projectsDropdownOpen) closeProjectsDropdown();
+                }, 140);
+            });
+        }
+
+        function toggleProjectsDropdown(event) {
+            event.stopPropagation();
+            projectsDropdownOpen = !projectsDropdownOpen;
+            if (projectsDropdownOpen) openProjectsDropdown();
+            else closeProjectsDropdown();
+        }
+
+        function openProjectsDropdown() {
+            const panel = document.getElementById('projects-dropdown-panel');
+            const chev = document.getElementById('projects-chevron');
+            const btn = document.getElementById('nav-projects');
+            if (!panel) return;
+            panel.classList.remove('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+            panel.classList.add('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+            if (chev) chev.classList.add('rotate-180');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeProjectsDropdown() {
+            projectsDropdownOpen = false;
+            const panel = document.getElementById('projects-dropdown-panel');
+            const chev = document.getElementById('projects-chevron');
+            const btn = document.getElementById('nav-projects');
+            if (!panel) return;
+            panel.classList.add('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+            panel.classList.remove('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+            if (chev) chev.classList.remove('rotate-180');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#projects-dropdown-group')) closeProjectsDropdown();
+        });
+
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconOpen = document.getElementById('mobile-icon-open');
+            const iconClose = document.getElementById('mobile-icon-close');
+
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                closeMobileDrawer();
+            }
+        }
+
+        function closeMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconOpen = document.getElementById('mobile-icon-open');
+            const iconClose = document.getElementById('mobile-icon-close');
+
+            drawer.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }
+
+        function toggleMobileProjectsAccordion() {
+            const list = document.getElementById('mob-projects-list');
+            const chev = document.getElementById('mob-projects-chev');
+            list.classList.toggle('hidden');
+            chev.classList.toggle('rotate-180');
+        }
+
+        function copyEmailAddress() {
+            const email = 'haylee.haynes@earthdata.org';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied ${email} to clipboard!`);
+            } catch (err) {
+                showToast(`Email: ${email}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function downloadResumePDF() {
+            showToast('Opening print resume preview...');
+            setTimeout(() => window.print(), 400);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const banner = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            banner.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                banner.classList.remove('translate-y-2', 'opacity-0');
+                banner.classList.add('translate-y-0', 'opacity-100');
+            });
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => banner.classList.add('hidden'), 300);
+            }, 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderClusterNavigationAndTiles();
+            renderProjectBlog('data-analysis');
+            renderCVSection();
+            renderSkillsMatrix();
+        });
+    </script>
+</body>
+</html>
+
+```
